@@ -22,4 +22,10 @@ public class AuthController {
         return service.register(request);
     }
 
+    @GetMapping("/test-token")
+    public String testToken(
+            @RequestParam String username
+    ){
+        return service.generateToken(username);
+    }
 }

@@ -1,5 +1,6 @@
 package com.example.demo.service;
 
+import com.example.demo.JwtUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +16,7 @@ public class AuthService {
 
     private final UserRepository repository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtUtil jwtUtil;
 
     public UserResponse register(UserRegisterRequest request){
 
@@ -34,5 +36,12 @@ public class AuthService {
                 .role(user.getRole())
                 .build();
     }
+
+    public String generateToken(String username){
+        User user = repository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        return jwtUtil.generateToken(user);
+    }
+
 
 }
