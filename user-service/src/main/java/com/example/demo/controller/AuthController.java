@@ -1,11 +1,14 @@
 package com.example.demo.controller;
 
+import com.example.demo.dto.response.ApiResponse;
+import com.example.demo.dto.user.LoginRequest;
 import com.example.demo.dto.user.UserRegisterRequest;
 import com.example.demo.dto.user.UserResponse;
 import com.example.demo.service.AuthService;
 
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -27,5 +30,13 @@ public class AuthController {
             @RequestParam String username
     ){
         return service.generateToken(username);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<ApiResponse<String>> login(
+            @RequestBody LoginRequest request){
+
+        return ResponseEntity.ok(ApiResponse.success(200,service.login(request)));
+
     }
 }
