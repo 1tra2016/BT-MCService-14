@@ -1,0 +1,14 @@
+server:
+  port: 8888
+
+spring:
+  cloud:
+    gateway:
+      routes:
+
+        - id: user-service
+          uri: http://localhost:8080
+          predicates:
+            - Path=/identity/**
+          filters:
+            - StripPrefix=1
