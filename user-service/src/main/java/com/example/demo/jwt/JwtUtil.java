@@ -1,9 +1,8 @@
-package com.example.demo;
+package com.example.demo.jwt;
 
 import com.example.demo.entity.User;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
-import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 
 import lombok.RequiredArgsConstructor;
