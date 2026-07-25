@@ -21,7 +21,7 @@ public class UserController {
     private final UserService service;
 
     @GetMapping()
-    @PreAuthorize("hasRole('ADMIN')")
+//    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<List<User>>> getUsers(){
         List<User> users = service.findAll();
         return ResponseEntity.ok(ApiResponse.success(200,users));

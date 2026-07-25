@@ -42,4 +42,14 @@ public class AuthController {
         return ResponseEntity.ok(service.refresh(request));
     }
 
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(
+            @RequestHeader("Authorization") String authorizationHeader) {
+
+        String token = authorizationHeader.substring(7);
+        service.logout(token);
+
+        return ResponseEntity.ok().build();
+    }
+
 }
