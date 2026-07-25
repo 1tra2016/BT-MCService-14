@@ -1,13 +1,15 @@
 package com.example.demo.service;
 
 import com.example.demo.JwtUtil;
-import com.example.demo.dto.user.LoginRequest;
+import com.example.demo.dto.user.LoginRequestDTO;
+import com.example.demo.dto.user.LoginResponseDTO;
+import com.example.demo.entity.RefreshToken;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Service;
-
-import com.example.demo.dto.user.UserRegisterRequest;
-import com.example.demo.dto.user.UserResponse;
+import com.example.demo.dto.user.UserRegisterRequestDTO;
+import com.example.demo.dto.user.UserResponseDTO;
 import com.example.demo.entity.User;
 import com.example.demo.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -19,8 +21,10 @@ public class AuthService {
     private final UserRepository repository;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
+    private final RefreshTokenService refreshTokenService;
+    private final AuthenticationManager authenticationManager;
 
-    public UserResponse register(UserRegisterRequest request){
+    public UserResponseDTO register(UserRegisterRequestDTO request){
 
         if(repository.existsByUsername(request.getUsername())){
             throw new RuntimeException("Username already exists");
@@ -32,7 +36,7 @@ public class AuthService {
                 .build();
         repository.save(user);
 
-        return UserResponse.builder()
+        return UserResponseDTO.builder()
                 .id(user.getId())
                 .username(user.getUsername())
                 .role(user.getRole())
@@ -42,23 +46,27 @@ public class AuthService {
     public String generateToken(String username){
         User user = repository.findByUsername(username)
                 .orElseThrow(() -> new RuntimeException("User not found"));
-        return jwtUtil.generateToken(user);
+        return jwtUtil.generateAccessToken(user);
     }
 
-    public String login(LoginRequest request){
+    public LoginResponseDTO login(LoginRequestDTO request){
 
-        User user = repository.findByUsername(request.getUsername())
-                .orElseThrow(() -> new BadCredentialsException("Bad credentials"));
+        authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(
+                        request.getUsername(),
+                        request.getPassword()));
 
-        if(!passwordEncoder.matches(
-                request.getPassword(),
-                user.getPassword()
-        )){
-            throw new BadCredentialsException("Bad credentials");
-        }
+        User user = repository.findByUsername(request.getUsername()).orElseThrow(() -> new RuntimeException("User not found"));
 
-        return jwtUtil.generateToken(user);
+        String accessToken = jwtUtil.generateAccessToken(user);
 
+        RefreshToken refreshToken =
+                refreshTokenService.createRefreshToken(user.getId());
+
+        return new LoginResponseDTO(
+                accessToken,
+                refreshToken.getToken(),
+                "Bearer");
     }
 
 }

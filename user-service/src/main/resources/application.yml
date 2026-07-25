@@ -16,6 +16,9 @@ spring:
     redis:
       host: localhost
       port: 6379
-jwt:
-  secret: 4D5F2A8B9C1D3E7F6A2B4C8D1E9F3A6C7B8D2E5F1A3C9B7D6E4F8A2B1C5D9E7F
-  expiration: 3600000
+
+app:
+  jwt:
+    secret: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    access-token-expiration: 900000
+    refresh-token-expiration: 604800000

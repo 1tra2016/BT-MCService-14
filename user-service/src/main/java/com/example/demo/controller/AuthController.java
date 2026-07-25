@@ -1,9 +1,10 @@
 package com.example.demo.controller;
 
 import com.example.demo.dto.response.ApiResponse;
-import com.example.demo.dto.user.LoginRequest;
-import com.example.demo.dto.user.UserRegisterRequest;
-import com.example.demo.dto.user.UserResponse;
+import com.example.demo.dto.user.LoginRequestDTO;
+import com.example.demo.dto.user.LoginResponseDTO;
+import com.example.demo.dto.user.UserRegisterRequestDTO;
+import com.example.demo.dto.user.UserResponseDTO;
 import com.example.demo.service.AuthService;
 
 import lombok.RequiredArgsConstructor;
@@ -19,8 +20,8 @@ public class AuthController {
     private final AuthService service;
 
     @PostMapping("/register")
-    public UserResponse register(
-            @RequestBody UserRegisterRequest request
+    public UserResponseDTO register(
+            @RequestBody UserRegisterRequestDTO request
     ){
         return service.register(request);
     }
@@ -33,10 +34,9 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<ApiResponse<String>> login(
-            @RequestBody LoginRequest request){
-
-        return ResponseEntity.ok(ApiResponse.success(200,service.login(request)));
-
+    public ResponseEntity<LoginResponseDTO> login(
+            @RequestBody LoginRequestDTO request
+    ) {
+        return ResponseEntity.ok(service.login(request));
     }
 }

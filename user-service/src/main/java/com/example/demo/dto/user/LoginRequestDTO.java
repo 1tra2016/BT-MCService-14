@@ -3,10 +3,7 @@ package com.example.demo.dto.user;
 import lombok.Data;
 
 @Data
-public class UserRegisterRequest {
-
+public class LoginRequestDTO {
     private String username;
-
     private String password;
-
 }
