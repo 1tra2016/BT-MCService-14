@@ -1,16 +1,13 @@
 package com.example.demo.service;
 
+import com.example.demo.dto.user.*;
 import com.example.demo.jwt.JwtUtil;
-import com.example.demo.dto.user.LoginRequestDTO;
-import com.example.demo.dto.user.LoginResponseDTO;
 import com.example.demo.entity.RefreshToken;
 import com.example.demo.jwt.RefreshTokenService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Service;
-import com.example.demo.dto.user.UserRegisterRequestDTO;
-import com.example.demo.dto.user.UserResponseDTO;
 import com.example.demo.entity.User;
 import com.example.demo.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -50,7 +47,7 @@ public class AuthService {
         return jwtUtil.generateAccessToken(user);
     }
 
-    public LoginResponseDTO login(LoginRequestDTO request){
+    public TokenResponseDTO login(LoginRequestDTO request){
 
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
@@ -64,10 +61,14 @@ public class AuthService {
         RefreshToken refreshToken =
                 refreshTokenService.createRefreshToken(user.getId());
 
-        return new LoginResponseDTO(
+        return new TokenResponseDTO(
                 accessToken,
                 refreshToken.getToken(),
                 "Bearer");
+    }
+
+    public TokenResponseDTO refresh(RefreshTokenRequestDTO request) {
+        return refreshTokenService.refreshToken(request.getRefreshToken());
     }
 
 }

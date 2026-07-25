@@ -1,10 +1,6 @@
 package com.example.demo.controller;
 
-import com.example.demo.dto.response.ApiResponse;
-import com.example.demo.dto.user.LoginRequestDTO;
-import com.example.demo.dto.user.LoginResponseDTO;
-import com.example.demo.dto.user.UserRegisterRequestDTO;
-import com.example.demo.dto.user.UserResponseDTO;
+import com.example.demo.dto.user.*;
 import com.example.demo.service.AuthService;
 
 import lombok.RequiredArgsConstructor;
@@ -34,9 +30,16 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<LoginResponseDTO> login(
+    public ResponseEntity<TokenResponseDTO> login(
             @RequestBody LoginRequestDTO request
     ) {
         return ResponseEntity.ok(service.login(request));
     }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<TokenResponseDTO> refresh(
+            @RequestBody RefreshTokenRequestDTO request) {
+        return ResponseEntity.ok(service.refresh(request));
+    }
+
 }
